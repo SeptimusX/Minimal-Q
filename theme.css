@@ -8765,10 +8765,10 @@ body {
      因此必须 !important 才能覆盖。 */
   --font-text-size: calc(1rem * 1.025) !important;
 
-  /* h1 = 正文 × 1.25；h2 = h1 × 92%；h3 = h2 × 92% */
-  --h1-size: 1.5em;              /* 16.4 × 1.25 = 20.5px */
-  --h2-size: 1.25em;              /* 20.5 × 0.92 = 18.86px */
-  --h3-size: 1.058em;             /* 18.86 × 0.92 = 17.35px */
+  /* 标题字号（h1/h2 为手动调整后的值）：h1 = 正文 × 1.5 → 24.6px；h2 = 正文 × 1.25 → 20.5px；h3 → 17.35px */
+  --h1-size: 1.5em;              /* 16.4 × 1.5 = 24.6px（手动调整） */
+  --h2-size: 1.25em;             /* 16.4 × 1.25 = 20.5px（手动调整） */
+  --h3-size: 1.058em;            /* 16.4 × 1.058 = 17.35px（原为 h2 的 92%） */
 
   /* 正文与全部标题的行高 */
   --line-height: 1.65;
@@ -8806,14 +8806,15 @@ body.theme-dark {
   --hl2: hsla(52, 100%, 75%, 0.5);  /* --text-highlight-bg：白底上约 #fff6c0 */
 }
 
-/* h1–h3 上下边距：上 = 2 × 标题字号，下 = 1.5 × 标题字号（em 相对标题自身字号）
-   —— 阅读视图 */
+/* h1–h3 上下边距（em 相对标题自身字号）
+   —— 阅读视图：上 = 1.5 × 标题字号，下 = 1 × 标题字号（手动调整） */
 .markdown-rendered :is(h1, h2, h3) {
-  margin-block-start: 2em !important;
-  margin-block-end: 1.5em !important;
+  margin-block-start: 1.5em !important;
+  margin-block-end: 1em !important;
 }
 
-/* —— 编辑视图（源码模式 / 实时预览）：CodeMirror 行用 padding 实现相同的上下边距 */
+/* —— 编辑视图（源码模式 / 实时预览）：CodeMirror 行用 padding 实现上下边距
+   当前仍为 上 = 2 × 标题字号，下 = 1.5 × 标题字号（与阅读视图不同，待统一） */
 .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-1,
 .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-2,
 .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-3 {
